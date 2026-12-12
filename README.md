@@ -2,6 +2,10 @@
 
 قالب جاهز للإنتاج مبني على **Next.js 16** و**TypeScript**، بواجهة عربية تدعم RTL، وقاعدة بيانات PostgreSQL عبر Prisma.
 
+> **النسخة المنشورة:** <https://default-project-omega-nine.vercel.app>
+>
+> **المستودع:** <https://github.com/Hamozh123/default-project>
+
 ## المزايا
 
 - ⚡ **Next.js 16** (App Router + Turbopack) مع مكوّنات الخادم افتراضياً.
