@@ -34,11 +34,15 @@ npm run dev
 ## إعداد قاعدة البيانات (Neon)
 
 1. أنشئ حساباً على [neon.tech](https://neon.tech) ثم مشروعاً جديداً.
-2. من لوحة المشروع انسخ **Connection string** (Pooled connection).
-3. ضعه في ملف `.env`:
+2. من لوحة المشروع انسخ رابطين: **Pooled connection** و**Direct connection**.
+3. ضعهما في ملف `.env`:
 
 ```env
-DATABASE_URL="postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require"
+# يستخدمه التطبيق وقت التشغيل (Pooled)
+DATABASE_URL="postgresql://USER:PASSWORD@HOST-pooler.REGION.aws.neon.tech/DBNAME?sslmode=require"
+
+# تستخدمه أوامر Prisma للترحيل (Direct)
+DIRECT_URL="postgresql://USER:PASSWORD@HOST.REGION.aws.neon.tech/DBNAME?sslmode=require"
 ```
 
 4. طبّق مخطط قاعدة البيانات:
@@ -102,8 +106,8 @@ git push -u origin main
 ```
 
 2. استورد المستودع من [vercel.com/new](https://vercel.com/new).
-3. أضف متغير البيئة `DATABASE_URL` في إعدادات المشروع على Vercel.
-4. تأكد من تطبيق الترحيلات على قاعدة الإنتاج:
+3. أضف متغيري البيئة `DATABASE_URL` (Pooled) و`DIRECT_URL` (Direct) في إعدادات المشروع على Vercel.
+4. تأكد من تطبيق الترحيلات على قاعدة الإنتاج (نفّذها محلياً مع `DIRECT_URL` للإنتاج):
 
 ```bash
 npm run db:deploy

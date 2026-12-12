@@ -7,7 +7,7 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    // البديل يسمح بتشغيل `prisma generate` قبل تجهيز قاعدة البيانات.
-    url: process.env.DATABASE_URL ?? "postgresql://postgres:postgres@localhost:5432/app",
+    // أوامر Prisma تستخدم الاتصال المباشر، والتطبيق يستخدم الاتصال المُجمَّع.
+    url: process.env.DIRECT_URL ?? process.env.DATABASE_URL ?? "",
   },
 });
