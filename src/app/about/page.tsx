@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "حول المشروع",
   description: "بنية المشروع، الأدوات المستخدمة، وأفضل الممارسات المطبقة.",
+  openGraph: {
+    title: "حول المشروع | مشروعي",
+    description: "بنية المشروع، الأدوات المستخدمة، وأفضل الممارسات المطبقة.",
+  },
 };
 
 const structure = [

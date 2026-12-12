@@ -8,6 +8,10 @@ import { TaskForm } from "./task-form";
 export const metadata: Metadata = {
   title: "المهام",
   description: "مثال عملي على قراءة وكتابة البيانات باستخدام Prisma وPostgreSQL.",
+  openGraph: {
+    title: "المهام | مشروعي",
+    description: "مثال عملي على قراءة وكتابة البيانات باستخدام Prisma وPostgreSQL.",
+  },
 };
 
 const dateFormatter = new Intl.DateTimeFormat("ar", {
